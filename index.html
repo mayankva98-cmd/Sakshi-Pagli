@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ek Baat Btau 😜</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff9acb, #ffc1e3);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        max-width: 350px;
+    }
+
+    h2 {
+        color: #ff2f7d;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        background: #ff2f7d;
+        color: white;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff0f6a;
+        transform: scale(1.1);
+    }
+
+    #memePopup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .popupContent {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .memeText {
+        font-size: 28px;
+        font-weight: bold;
+        color: #ff2f7d;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2 id="question">Ek baat batau?</h2>
+    <button onclick="nextQuestion()">Ha</button>
+    <button onclick="tease()">Na</button>
+</div>
+
+<div id="memePopup">
+    <div class="popupContent">
+        <div class="memeText">Pagal banaya tumko 🤪</div>
+        <p>From Mayank for Sakshi 😂</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+let step = 0;
+const questions = [
+    "Ek baat batau?",
+    "Sach me bata du, pakka toh?",
+    "Sach rha hu, nahi batau? Tum kya chahte ho, sach me batau?"
+];
+
+function nextQuestion() {
+    step++;
+    if (step < questions.length) {
+        document.getElementById("question").innerText = questions[step];
+    } else {
+        showPopup();
+    }
+}
+
+function tease() {
+    alert("Arey ha bolo na 😜");
+}
+
+function showPopup() {
+    document.getElementById("memePopup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("memePopup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
